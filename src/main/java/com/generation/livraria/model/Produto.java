@@ -26,27 +26,31 @@ public class Produto {
 		@GeneratedValue(strategy = GenerationType.IDENTITY)
 		private Long id;
 
-		// segundo atributo nome, do tipo String, com anotação de validação NotBlank
-		@NotBlank(message = "O atributo nome é obrigatório!")
-		private String nome;
+		// segundo atributo titulo, do tipo String, com anotação de validação NotBlank
+		@NotBlank(message = "O atributo titulo é obrigatório!")
+		private String titulo;
+		
+		//terceiro atributo autor
+		@NotBlank(message = "O atributo Autor é obrigatório!")
+		private String autor;
 
-		// terceiro atributo descricao, do tipo String, com anotação de validação
+		//quarto atributo descricao, do tipo String, com anotação de validação
 		// NotBlank e Size
 		@Column(length = 1000)
 		@NotBlank(message = "O atributo descrição é obrigatório!")
 		@Size(min = 5, max = 1000, message = "A descrição deve conter no mínimo 5 e no máximo 1000 caracteres")
 		private String descricao;
 		
-		// quarto atributo preco, do tipo BigDecimal
+		// quinto atributo preco, do tipo BigDecimal
 		@NotNull(message = "Preço é obrigatório")
 		@Positive(message = "Preço deve ser positivo")
 		private BigDecimal preco;
 
-		// quinto atributo foto, do tipo string para inclusão de link
+		// sexto atributo foto, do tipo string para inclusão de link
 		@NotBlank(message = "O atributo foto é obrigatório!")
 		private String foto;
 		
-		//O sexto atributo será categoria qeu será adicionado aqui no relacionamento das tabelas
+		//O sétimo atributo será categoria qeu será adicionado aqui no relacionamento das tabelas
 		@ManyToOne //define a ligação, muitos produtos para uma categoria
 		@JsonIgnoreProperties("categoria") 
 		private Categoria categoria;
@@ -61,12 +65,20 @@ public class Produto {
 			this.id = id;
 		}
 
-		public String getNome() {
-			return nome;
+		public String getTitulo() {
+			return titulo;
 		}
 
-		public void setNome(String nome) {
-			this.nome = nome;
+		public void setTitulo(String titulo) {
+			this.titulo = titulo;
+		}
+
+		public String getAutor() {
+			return autor;
+		}
+
+		public void setAutor(String autor) {
+			this.autor = autor;
 		}
 
 		public String getDescricao() {
@@ -100,5 +112,6 @@ public class Produto {
 		public void setCategoria(Categoria categoria) {
 			this.categoria = categoria;
 		}
+		
 
 }

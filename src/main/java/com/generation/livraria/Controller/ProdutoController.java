@@ -46,16 +46,16 @@ import jakarta.validation.Valid;
 					.orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
 		}
 
-		@GetMapping("/nome/{nome}") // listar por nome
-		public ResponseEntity<List<Produto>> getAllByNome(@PathVariable String nome) {
-			return ResponseEntity.ok(produtoRepository.findAllByNomeContainingIgnoreCase(nome));
+		@GetMapping("/titulo/{titulo}") // listar por titulo
+		public ResponseEntity<List<Produto>> getAllByTitulo(@PathVariable String titulo) {
+			return ResponseEntity.ok(produtoRepository.findAllByTituloContainingIgnoreCase(titulo));
 		}
 
 
 		@PostMapping // criar produto com conexão com a categoria
 		public ResponseEntity<Produto> post(@Valid @RequestBody Produto produto) {
 			if (categoriaRepository.existsById(produto.getCategoria().getId())) { //checa a categoria e o produto
-				produto.setId(null); // para garantir que a postagem será nova
+				produto.setId(null); // para garantir que o produto será novo
 				return ResponseEntity.status(HttpStatus.CREATED).body(produtoRepository.save(produto));
 			}
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A categoria não existe!", null);

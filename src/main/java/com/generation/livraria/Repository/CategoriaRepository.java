@@ -9,7 +9,7 @@ import com.generation.livraria.model.Categoria;
 public interface CategoriaRepository extends JpaRepository<Categoria, Long>{
 
 
-		public List<Categoria> findAllByDescricaoContainingIgnoreCase(String descricao);
+		public List<Categoria> findAllByCategoriaContainingIgnoreCase(String categoria);
 		
 
 }

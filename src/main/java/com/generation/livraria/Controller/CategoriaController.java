@@ -43,14 +43,14 @@ public class CategoriaController {
          .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build()); 
 	}
 
-	@GetMapping("/descricao/{descricao}")
-	public ResponseEntity<List<Categoria>> getAllByDescricao(@PathVariable String descricao){
-		return ResponseEntity.ok(categoriaRepository.findAllByDescricaoContainingIgnoreCase(descricao));
+	@GetMapping("/categoria/{categoria}")
+	public ResponseEntity<List<Categoria>> getAllByCategoria(@PathVariable String categoria){
+		return ResponseEntity.ok(categoriaRepository.findAllByCategoriaContainingIgnoreCase(categoria));
 	}
 	
 	@PostMapping // Para criar uma categoria
-	public ResponseEntity<Categoria> post(@Valid @RequestBody Categoria descricao){ 
-	return ResponseEntity.status(HttpStatus.CREATED).body(categoriaRepository.save(descricao));
+	public ResponseEntity<Categoria> post(@Valid @RequestBody Categoria categoria){ 
+	return ResponseEntity.status(HttpStatus.CREATED).body(categoriaRepository.save(categoria));
 	}
 	
 	@PutMapping // atualizar categoria
